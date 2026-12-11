@@ -1,0 +1,40 @@
+{
+  "title": "City Operations Overview",
+  "rows": [
+    {
+      "widgets": [
+        { "type": "stat", "col": 3, "label": "Riders today", "source": "stats", "field": "ridersToday", "format": "compact", "icon": "people-fill", "tone": "purple" },
+        { "type": "stat", "col": 3, "label": "Network on-time", "source": "stats", "field": "onTimePct", "format": "percent", "icon": "clock-history", "tone": "green" },
+        { "type": "stat", "col": 3, "label": "Avg delay (weighted)", "source": "stats", "field": "avgDelayMin", "format": "minutes", "icon": "hourglass-split", "tone": "blue" },
+        { "type": "stat", "col": 3, "label": "Severely delayed routes", "source": "stats", "field": "delayedRoutes", "icon": "exclamation-octagon-fill", "tone": "red" }
+      ]
+    },
+    {
+      "widgets": [
+        { "type": "chart", "col": 8, "title": "Peak-hour load (thousand riders / hour)", "source": "hourlyLoad", "chart": "area", "x": "hour", "series": ["rail", "metro", "bus"] },
+        { "type": "list", "col": 4, "title": "Congestion hotspots", "source": "hotspots?limit=5", "label": "name", "sub": "cause", "value": "congestionIndex", "max": 100 }
+      ]
+    },
+    {
+      "widgets": [
+        {
+          "type": "table", "col": 8, "title": "Most delayed routes right now", "source": "routes?sort=avgDelayMin&order=desc&limit=6", "link": "routes.html",
+          "columns": [
+            { "key": "id", "label": "Route" },
+            { "key": "name", "label": "Name" },
+            { "key": "mode", "label": "Mode", "render": "mode" },
+            { "key": "avgDelayMin", "label": "Delay", "render": "delay" },
+            { "key": "loadPct", "label": "Load", "render": "load" }
+          ]
+        },
+        { "type": "feed", "col": 4, "title": "Incident feed", "source": "incidents?limit=5" }
+      ]
+    },
+    {
+      "widgets": [
+        { "type": "chart", "col": 8, "title": "On-time % this week", "source": "weeklyOnTime", "chart": "bar", "x": "day", "series": ["metro", "rail", "bus"], "height": 260 },
+        { "type": "chart", "col": 4, "title": "Riders by mode", "source": "modes", "chart": "donut", "label": "mode", "value": "ridersToday", "height": 260 }
+      ]
+    }
+  ]
+}

@@ -20,10 +20,16 @@
             {% include "src/layouts/sidebar.html" %}
         </div>
         <div id="main">
-            <header class="mb-3">
+            <header class="mb-3 d-flex align-items-center justify-content-between gap-2">
                 <a href="#" class="burger-btn d-block d-xl-none">
                     <i class="bi bi-justify fs-3"></i>
                 </a>
+                {% if transit %}
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <small id="tp-updated" class="text-muted d-none d-sm-inline"></small>
+                    <span id="tp-live" class="tp-status tp-status-warn"><span class="tp-pulse"></span><span>Connecting…</span></span>
+                </div>
+                {% endif %}
             </header>
             {% block content %}{% endblock %}
             {% include '../partials/footer.html' %}

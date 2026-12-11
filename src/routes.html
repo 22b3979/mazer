@@ -1,0 +1,71 @@
+{% set title = 'Routes' %}
+{% set filename = 'routes.html' %}
+{% set transit = true %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/transit.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h3>Routes</h3>
+    <p class="text-subtitle text-muted">Search, filter and sort every route. Data comes from <code>GET /api/routes</code> and refreshes on every live tick.</p>
+</div>
+<div class="page-content">
+    <section class="card tp-card">
+        <div class="card-body">
+            <div class="row g-2 align-items-center mb-3">
+                <div class="col-12 col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input id="q" type="search" class="form-control" placeholder="Search route, name or stop (e.g. Powai, M3, 202)" aria-label="Search routes">
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="btn-group w-100" role="group" aria-label="Filter by mode" id="mode-filter">
+                        <input type="radio" class="btn-check" name="mode" id="mode-all" value="all" checked><label class="btn btn-outline-primary" for="mode-all">All</label>
+                        <input type="radio" class="btn-check" name="mode" id="mode-bus" value="bus"><label class="btn btn-outline-primary" for="mode-bus">Bus</label>
+                        <input type="radio" class="btn-check" name="mode" id="mode-metro" value="metro"><label class="btn btn-outline-primary" for="mode-metro">Metro</label>
+                        <input type="radio" class="btn-check" name="mode" id="mode-rail" value="rail"><label class="btn btn-outline-primary" for="mode-rail">Rail</label>
+                    </div>
+                </div>
+                <div class="col-12 col-md-3">
+                    <select id="status" class="form-select" aria-label="Filter by delay status">
+                        <option value="all">Any status</option>
+                        <option value="on-time">On time (&lt; 3 min)</option>
+                        <option value="minor">Minor delay (3-8 min)</option>
+                        <option value="severe">Severe (8+ min)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-lg mb-0" id="routes-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="id">Route</th>
+                            <th data-sort="name">Name</th>
+                            <th data-sort="mode">Mode</th>
+                            <th class="d-none d-lg-table-cell">Corridor</th>
+                            <th data-sort="avgDelayMin">Delay</th>
+                            <th data-sort="onTimePct">On-time</th>
+                            <th data-sort="loadPct">Load</th>
+                            <th data-sort="ridersToday" class="d-none d-md-table-cell">Riders</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+                <small class="text-muted" id="summary"></small>
+                <nav aria-label="Routes pages"><ul class="pagination pagination-primary mb-0" id="pager"></ul></nav>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/transit/pages/routes.js"></script>
+{% endblock %}

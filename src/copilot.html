@@ -1,0 +1,49 @@
+{% set title = 'Copilot' %}
+{% set filename = 'copilot.html' %}
+{% set transit = true %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/transit.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h3><i class="bi bi-stars text-primary"></i> Transit Copilot</h3>
+    <p class="text-subtitle text-muted">Ask about the network in plain English. Every answer shows the intent it matched and the live rows it used, so you can check it.</p>
+</div>
+<div class="page-content">
+    <div class="row">
+        <div class="col-12 col-xl-8">
+            <section class="card tp-card tp-chat">
+                <div class="card-body" id="chat-log" aria-live="polite"></div>
+                <div class="card-footer">
+                    <div id="chips" class="d-flex flex-wrap gap-2 mb-3"></div>
+                    <form id="ask-form" class="input-group" autocomplete="off">
+                        <input id="ask-input" class="form-control" maxlength="300" placeholder="e.g. Which route is most delayed right now?" aria-label="Ask the copilot">
+                        <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Ask</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-xl-4">
+            <section class="card tp-card">
+                <div class="card-header"><h4 class="card-title mb-0">How it works</h4></div>
+                <div class="card-body small">
+                    <ol class="ps-3 mb-3">
+                        <li>Your question goes to <code>POST /api/copilot</code>, or runs in the browser if the API is offline.</li>
+                        <li>A keyword/regex intent matcher picks what you're asking (delays, crowding, hotspots, a route…).</li>
+                        <li>It queries the <em>same live state</em> the dashboard shows, so answers change as the feed ticks.</li>
+                    </ol>
+                    <p class="text-muted mb-0">No LLM and no API key: answers are deterministic and every one can be traced to data. <code>ask()</code> is the single place to plug a language model in later.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/transit/pages/copilot.js"></script>
+{% endblock %}

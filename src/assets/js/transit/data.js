@@ -1,0 +1,92 @@
+// Browser data layer. Two modes, same interface:
+//   "server": REST for reads, WebSocket for change notifications.
+//   "local":  API unreachable (e.g. static hosting) -> load data/transit.json and run the
+//             same select()/tick()/ask() in the browser. Pages never know the difference.
+
+import { createState, select, parseSource } from './core/transforms.js'
+import { tick } from './core/simulate.js'
+import { ask } from './core/copilot.js'
+
+const listeners = new Set()
+let mode = null // 'server' | 'local'
+let localState = null
+let ready = null
+
+async function fetchJSON(url, init) {
+    const res = await fetch(url, init)
+    if (!res.ok) throw new Error(`${res.status} ${url}`)
+    return res.json()
+}
+
+function emit(event) {
+    for (const fn of listeners) fn(event)
+}
+
+function startLocalSimulation() {
+    setInterval(() => {
+        const { changed, incident } = tick(localState)
+        emit({ type: 'tick', changed, incident, updatedAt: localState.updatedAt })
+    }, 4000)
+}
+
+function connectSocket() {
+    const url = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`
+    const socket = new WebSocket(url)
+    socket.addEventListener('open', () => emit({ type: 'status', mode: 'server', connected: true }))
+    socket.addEventListener('message', (e) => emit(JSON.parse(e.data)))
+    socket.addEventListener('close', () => {
+        emit({ type: 'status', mode: 'server', connected: false })
+        setTimeout(connectSocket, 3000) // simple reconnect
+    })
+}
+
+/** Decide the mode once per page. Cheap health check with a short timeout. */
+export function init() {
+    ready ??= (async () => {
+        try {
+            const ctrl = new AbortController()
+            const timer = setTimeout(() => ctrl.abort(), 1500)
+            await fetchJSON('api/health', { signal: ctrl.signal })
+            clearTimeout(timer)
+            mode = 'server'
+            connectSocket()
+        } catch {
+            mode = 'local'
+            localState = createState(await fetchJSON('data/transit.json'))
+            startLocalSimulation()
+            queueMicrotask(() => emit({ type: 'status', mode: 'local', connected: true }))
+        }
+        return mode
+    })()
+    return ready
+}
+
+/** Read a resource: get('routes?sort=avgDelayMin&order=desc&limit=5'). */
+export async function get(src) {
+    await init()
+    if (mode === 'server') return fetchJSON(`api/${src}`)
+    const { source, params } = parseSource(src)
+    const data = select(localState, source, params)
+    if (data === undefined) throw new Error(`Unknown resource "${source}"`)
+    return structuredClone(data)
+}
+
+export async function askCopilot(q) {
+    await init()
+    if (mode === 'server') {
+        return fetchJSON('api/copilot', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ q }),
+        })
+    }
+    return ask(localState, q)
+}
+
+/** Subscribe to { type: 'tick' | 'status' | 'hello', ... }. Returns an unsubscribe fn. */
+export function subscribe(fn) {
+    listeners.add(fn)
+    return () => listeners.delete(fn)
+}
+
+export const getMode = () => mode

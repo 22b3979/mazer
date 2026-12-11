@@ -7,7 +7,7 @@ const log = document.getElementById('chat-log')
 const input = document.getElementById('ask-input')
 const chips = document.getElementById('chips')
 
-const ROW_KEYS = ['id', 'name', 'mode', 'avgDelayMin', 'onTimePct', 'loadPct', 'congestionIndex', 'avgSpeedKmph', 'hour', 'total', 'time', 'routeId', 'message', 'ridersToday']
+const ROW_KEYS = ['id', 'name', 'mode', 'avgDelayMin', 'onTimePct', 'loadPct', 'congestionIndex', 'avgSpeedKmph', 'hour', 'total', 'time', 'routeId', 'message', 'ridersToday', 'footfall', 'peakCrowdPct', 'revenueLakh', 'avgFare']
 
 function miniTable(rows) {
     if (!rows?.length) return null

@@ -38,7 +38,7 @@ async function load() {
     state.page = res.page
 
     tbody.replaceChildren(...(res.items.length ? res.items.map((r) => h('tr', {},
-        h('td', { class: 'fw-bold' }, r.id),
+        h('td', {}, cellRenderers.routeLink(r.id)),
         h('td', {}, r.name),
         h('td', {}, cellRenderers.mode(r.mode)),
         h('td', { class: 'd-none d-lg-table-cell text-muted' }, `${r.from} → ${r.to}`),

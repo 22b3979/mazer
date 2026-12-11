@@ -22,6 +22,8 @@ $tp-amber: #f59e0b;
 .tp-stat-value { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .tp-row-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--bs-secondary-color); margin: .5rem 0 .75rem; }
 .tp-chart { min-height: 260px; }
+// Apex paints gauge text with a fixed dark fill; follow the theme instead.
+.tp-chart .apexcharts-datalabel-value { fill: var(--bs-body-color) !important; }
 
 // Live status pill in the header
 .tp-status {
@@ -100,7 +102,20 @@ th.tp-sorted[data-order='desc']::after { content: '\2193'; opacity: 1; color: $t
 .tp-editor { height: 30rem; border: 1px solid var(--bs-border-color); border-radius: .5rem; overflow: hidden; }
 .tp-textarea { height: 100%; border: 0; font-size: .8rem; resize: none; }
 
+// Live map
+.tp-map { height: 32rem; border-radius: .5rem; z-index: 0; }
+.tp-station-icon {
+    display: flex; align-items: center; justify-content: center;
+    background: $tp-teal; color: #fff; border-radius: 50%; border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .3); font-size: .8rem;
+}
+.leaflet-popup-content { color: #1f2937; }
+
+// Freshly reported incidents get a subtle highlight
+.tp-new-row td { background: rgba(14, 116, 144, .08); }
+
 @media (max-width: 575.98px) {
+    .tp-map { height: 22rem; }
     .tp-card .stats-icon { width: 2.4rem; height: 2.4rem; i { font-size: 1.25rem; } }
     .tp-card .card-body.px-4 { padding-left: 1rem !important; padding-right: 1rem !important; }
     .tp-stat-value { font-size: 1.1rem; }

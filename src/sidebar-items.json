@@ -14,6 +14,21 @@
     "icon": "signpost-split-fill"
   },
   {
+    "name": "Live Map",
+    "url": "map.html",
+    "icon": "map-fill"
+  },
+  {
+    "name": "Incidents",
+    "url": "incidents.html",
+    "icon": "megaphone-fill"
+  },
+  {
+    "name": "Analytics",
+    "url": "analytics.html",
+    "icon": "bar-chart-line-fill"
+  },
+  {
     "name": "Copilot",
     "url": "copilot.html",
     "icon": "stars"

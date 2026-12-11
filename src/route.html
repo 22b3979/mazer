@@ -1,0 +1,28 @@
+{% set title = 'Route detail' %}
+{% set filename = 'route.html' %}
+{% set transit = true %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/transit.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-2">
+    <div>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-1"><li class="breadcrumb-item"><a href="routes.html">Routes</a></li><li class="breadcrumb-item active" id="crumb">…</li></ol></nav>
+        <h3 id="route-title">Loading…</h3>
+        <p class="text-subtitle text-muted mb-0" id="route-sub"></p>
+    </div>
+    <a id="report-link" href="incidents.html" class="btn btn-outline-danger btn-sm"><i class="bi bi-megaphone"></i> Report incident on this route</a>
+</div>
+<div class="page-content">
+    <section id="route-view"></section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
+<script type="module" src="assets/js/transit/pages/route.js"></script>
+{% endblock %}

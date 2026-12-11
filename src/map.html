@@ -1,0 +1,52 @@
+{% set title = 'Live Map' %}
+{% set filename = 'map.html' %}
+{% set transit = true %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="assets/scss/pages/transit.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h3>Live Map</h3>
+    <p class="text-subtitle text-muted mb-0">Congestion hotspots (circles grow and change colour as congestion moves) and interchange stations. Click anything for details.</p>
+</div>
+<div class="page-content">
+    <div class="row">
+        <div class="col-12 col-lg-8">
+            <section class="card tp-card">
+                <div class="card-body p-2">
+                    <div id="map" class="tp-map" role="region" aria-label="Map of congestion hotspots and stations"></div>
+                </div>
+            </section>
+        </div>
+        <div class="col-12 col-lg-4">
+            <section class="card tp-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">Hotspots now</h4>
+                    <span class="tp-live-pill">live</span>
+                </div>
+                <div class="card-body">
+                    <div id="hotspot-list" class="list-group list-group-flush"></div>
+                    <div class="d-flex flex-wrap gap-3 mt-3 small text-muted">
+                        <span><span class="tp-dot d-inline-block bg-success"></span> &lt; 55</span>
+                        <span><span class="tp-dot d-inline-block bg-warning"></span> 55-75</span>
+                        <span><span class="tp-dot d-inline-block bg-danger"></span> 75+</span>
+                        <span><i class="bi bi-train-front text-primary"></i> station</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="assets/js/transit/pages/map.js"></script>
+{% endblock %}

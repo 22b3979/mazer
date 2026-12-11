@@ -1,0 +1,24 @@
+{% set title = 'Analytics' %}
+{% set filename = 'analytics.html' %}
+{% set transit = true %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/transit.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h3>Network Analytics</h3>
+    <p class="text-subtitle text-muted mb-0">Revenue, reliability, demand and station crowding. This page has no page-specific JavaScript: it is <code>data/analytics.layout.json</code> rendered by the same engine as Operations.</p>
+</div>
+<div class="page-content">
+    <section data-layout="data/analytics.layout.json"></section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
+<script type="module" src="assets/js/transit/pages/layout-page.js"></script>
+{% endblock %}

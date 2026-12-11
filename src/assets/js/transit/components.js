@@ -30,6 +30,7 @@ export const cellRenderers = {
                 h('div', { class: `progress-bar bg-${tone}`, style: { width: `${Math.min(v, 100)}%` } })),
             h('small', { class: 'text-muted' }, `${v}%`))
     },
+    routeLink: (v) => h('a', { href: `route.html?id=${encodeURIComponent(v)}`, class: 'fw-bold' }, v),
     percent: (v) => `${v}%`,
     number: (v) => format(v, 'number'),
     compact: (v) => format(v, 'compact'),
@@ -55,9 +56,13 @@ function chart(w, data) {
     const target = h('div', { class: 'tp-chart' })
     const el = card(w.title, target)
     const isDonut = w.chart === 'donut'
-    const build = (d) => isDonut
-        ? { series: d.map((r) => r[w.value]), labels: d.map((r) => r[w.label]) }
-        : { series: (w.series || []).map((k) => ({ name: k, data: d.map((r) => r[k]) })), categories: d.map((r) => r[w.x]) }
+    const isHeat = w.chart === 'heatmap'
+    const build = (d) => {
+        if (isDonut) return { series: d.map((r) => r[w.value]), labels: d.map((r) => r[w.label]) }
+        // Heatmap: one row per series key, one cell per x value.
+        if (isHeat) return { series: (w.series || []).map((k) => ({ name: k, data: d.map((r) => ({ x: r[w.x], y: r[k] })) })) }
+        return { series: (w.series || []).map((k) => ({ name: k, data: d.map((r) => r[k]) })), categories: d.map((r) => r[w.x]) }
+    }
 
     if (!window.ApexCharts) {
         target.append(h('p', { class: 'text-muted' }, 'Chart library not loaded on this page.'))
@@ -70,19 +75,33 @@ function chart(w, data) {
         colors: ['#0e7490', '#f59e0b', '#6366f1', '#ef4444', '#10b981'],
         series: b.series,
         // Apex crashes on bar charts if `labels` is present but undefined, so only set what applies.
-        ...(isDonut ? { labels: b.labels } : { xaxis: { categories: b.categories } }),
+        ...(isDonut ? { labels: b.labels } : isHeat ? {} : { xaxis: { categories: b.categories, tickAmount: 8 } }),
+        // dualAxis: two series with different units (e.g. minutes vs %) get their own y-axis.
+        ...(w.dualAxis && w.series?.length === 2
+            ? { yaxis: [{ title: { text: w.series[0] } }, { opposite: true, title: { text: w.series[1] } }] }
+            : {}),
         dataLabels: { enabled: isDonut },
         stroke: { curve: 'smooth', width: w.chart === 'bar' ? 0 : 2 },
         fill: w.chart === 'area' ? { type: 'gradient', gradient: { opacityFrom: 0.45, opacityTo: 0.05 } } : {},
         legend: { position: isDonut ? 'bottom' : 'top' },
-        plotOptions: { bar: { borderRadius: 4, columnWidth: '55%' } },
+        plotOptions: {
+            bar: { borderRadius: 4, columnWidth: '55%' },
+            // distributed: each mode is shaded on its own scale, so bus peaks are visible next to rail.
+            heatmap: { radius: 3, shadeIntensity: 0.75, distributed: true },
+        },
+        ...(isHeat ? { colors: ['#0e7490'], dataLabels: { enabled: false }, stroke: { width: 1 } } : {}),
     })
     // Render once the card is in the DOM so Apex can measure its width. Live updates wait
     // for this promise: a tick arriving before the first paint would otherwise crash Apex.
     const rendered = new Promise((resolve) => requestAnimationFrame(() => instance.render().then(resolve)))
     return {
         el,
-        update: (d) => rendered.then(() => instance.updateSeries(build(d).series)),
+        update: (d) => rendered.then(() => {
+            const n = build(d)
+            // Rolling windows (e.g. live trend) shift their x labels too, not just the values.
+            if (n.categories) instance.updateOptions({ xaxis: { categories: n.categories }, series: n.series }, false, false)
+            else instance.updateSeries(n.series)
+        }),
         destroy: () => instance.destroy(),
     }
 }
@@ -105,7 +124,9 @@ function list(w, data) {
     const max = w.max || 100
     const set = (rows) => ul.replaceChildren(...rows.map((r) => {
         const v = r[w.value]
-        const tone = v / max > 0.75 ? 'danger' : v / max > 0.55 ? 'warning' : 'success'
+        // "invert": low values are bad (e.g. road speed), so flip the colour scale.
+        const ratio = w.invert ? 1 - v / max : v / max
+        const tone = ratio > 0.75 ? 'danger' : ratio > 0.55 ? 'warning' : 'success'
         return h('div', { class: 'tp-list-item' },
             h('div', { class: 'd-flex justify-content-between' },
                 h('div', {}, h('div', { class: 'fw-bold' }, r[w.label]), w.sub && h('small', { class: 'text-muted' }, r[w.sub])),
@@ -133,4 +154,35 @@ function note(w) {
     return { el: h('div', { class: `alert alert-light-${w.tone || 'primary'} mb-4` }, h('h5', { class: 'alert-heading' }, w.title), h('p', { class: 'mb-0' }, w.body)) }
 }
 
-export const registry = { stat, chart, table, list, feed, note }
+function gauge(w, data) {
+    const target = h('div', { class: 'tp-chart' })
+    const el = card(w.title, target)
+    if (!window.ApexCharts) return { el }
+    const max = w.max || 100
+    const pct = (d) => Math.round(Math.min(100, ((d?.[w.field] ?? 0) / max) * 100))
+    const instance = new window.ApexCharts(target, {
+        chart: { type: 'radialBar', height: w.height || 260, background: 'transparent', fontFamily: 'inherit' },
+        series: [pct(data)],
+        labels: [w.label || w.field],
+        colors: ['#0e7490'],
+        plotOptions: {
+            radialBar: {
+                hollow: { size: '62%' },
+                track: { background: 'rgba(127,127,127,.15)' },
+                dataLabels: {
+                    name: { offsetY: 22, color: '#8a94a6' },
+                    value: { offsetY: -12, fontSize: '1.6rem', fontWeight: 700, color: undefined, formatter: () => `${format(current, 'number')}${w.suffix || ''}` },
+                },
+            },
+        },
+    })
+    let current = data?.[w.field] ?? 0
+    const rendered = new Promise((resolve) => requestAnimationFrame(() => instance.render().then(resolve)))
+    return {
+        el,
+        update: (d) => rendered.then(() => { current = d?.[w.field] ?? 0; instance.updateSeries([pct(d)]) }),
+        destroy: () => instance.destroy(),
+    }
+}
+
+export const registry = { stat, chart, table, list, feed, note, gauge }

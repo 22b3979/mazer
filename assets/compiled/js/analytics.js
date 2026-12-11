@@ -1,0 +1,1 @@
+import{m as s,s as r,g as i}from"./live.js";/* empty css   *//* empty css        */import{r as n}from"./renderer.js";import"./components.js";async function c(){s();const t=document.querySelector("[data-layout]"),o=await(await fetch(t.dataset.layout)).json(),e=n(o,t,{get:i});r(a=>{a.type==="tick"&&e.refresh(a.changed)})}c();

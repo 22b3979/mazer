@@ -1,0 +1,646 @@
+{
+  "city": "Mumbai",
+  "network": "Sample city network (synthetic data for demo)",
+  "routes": [
+    {
+      "id": "M1",
+      "name": "Metro Line 1",
+      "mode": "metro",
+      "from": "Versova",
+      "to": "Ghatkopar",
+      "stops": 12,
+      "headwayMin": 4,
+      "vehiclesActive": 16,
+      "avgDelayMin": 1.2,
+      "onTimePct": 96,
+      "loadPct": 112,
+      "ridersToday": 412000
+    },
+    {
+      "id": "M2A",
+      "name": "Metro Line 2A",
+      "mode": "metro",
+      "from": "Dahisar East",
+      "to": "DN Nagar",
+      "stops": 17,
+      "headwayMin": 8,
+      "vehiclesActive": 11,
+      "avgDelayMin": 2.1,
+      "onTimePct": 93,
+      "loadPct": 64,
+      "ridersToday": 148000
+    },
+    {
+      "id": "M7",
+      "name": "Metro Line 7",
+      "mode": "metro",
+      "from": "Dahisar East",
+      "to": "Gundavali",
+      "stops": 13,
+      "headwayMin": 8,
+      "vehiclesActive": 10,
+      "avgDelayMin": 1.8,
+      "onTimePct": 94,
+      "loadPct": 58,
+      "ridersToday": 126000
+    },
+    {
+      "id": "M3",
+      "name": "Aqua Line 3",
+      "mode": "metro",
+      "from": "Aarey",
+      "to": "Cuffe Parade",
+      "stops": 27,
+      "headwayMin": 6,
+      "vehiclesActive": 14,
+      "avgDelayMin": 3.4,
+      "onTimePct": 88,
+      "loadPct": 71,
+      "ridersToday": 205000
+    },
+    {
+      "id": "WR-S",
+      "name": "Western Slow",
+      "mode": "rail",
+      "from": "Churchgate",
+      "to": "Virar",
+      "stops": 28,
+      "headwayMin": 4,
+      "vehiclesActive": 48,
+      "avgDelayMin": 6.5,
+      "onTimePct": 79,
+      "loadPct": 128,
+      "ridersToday": 1180000
+    },
+    {
+      "id": "CR-F",
+      "name": "Central Fast",
+      "mode": "rail",
+      "from": "CSMT",
+      "to": "Kalyan",
+      "stops": 12,
+      "headwayMin": 5,
+      "vehiclesActive": 39,
+      "avgDelayMin": 9.2,
+      "onTimePct": 71,
+      "loadPct": 124,
+      "ridersToday": 960000
+    },
+    {
+      "id": "HR",
+      "name": "Harbour Line",
+      "mode": "rail",
+      "from": "CSMT",
+      "to": "Panvel",
+      "stops": 24,
+      "headwayMin": 7,
+      "vehiclesActive": 27,
+      "avgDelayMin": 4.8,
+      "onTimePct": 83,
+      "loadPct": 96,
+      "ridersToday": 540000
+    },
+    {
+      "id": "B-1",
+      "name": "Route 1 Ltd",
+      "mode": "bus",
+      "from": "Colaba",
+      "to": "Mahim",
+      "stops": 34,
+      "headwayMin": 10,
+      "vehiclesActive": 22,
+      "avgDelayMin": 7.4,
+      "onTimePct": 68,
+      "loadPct": 88,
+      "ridersToday": 61000
+    },
+    {
+      "id": "B-202",
+      "name": "Route 202",
+      "mode": "bus",
+      "from": "Borivali",
+      "to": "Mahim",
+      "stops": 41,
+      "headwayMin": 12,
+      "vehiclesActive": 18,
+      "avgDelayMin": 11.6,
+      "onTimePct": 54,
+      "loadPct": 93,
+      "ridersToday": 48000
+    },
+    {
+      "id": "B-340",
+      "name": "Route 340",
+      "mode": "bus",
+      "from": "Ghatkopar",
+      "to": "Powai (IIT)",
+      "stops": 19,
+      "headwayMin": 9,
+      "vehiclesActive": 12,
+      "avgDelayMin": 8.3,
+      "onTimePct": 62,
+      "loadPct": 104,
+      "ridersToday": 37000
+    },
+    {
+      "id": "B-422",
+      "name": "Route 422",
+      "mode": "bus",
+      "from": "Vikhroli",
+      "to": "IIT Main Gate",
+      "stops": 15,
+      "headwayMin": 15,
+      "vehiclesActive": 7,
+      "avgDelayMin": 5.1,
+      "onTimePct": 74,
+      "loadPct": 77,
+      "ridersToday": 19000
+    },
+    {
+      "id": "B-C10",
+      "name": "Route C-10",
+      "mode": "bus",
+      "from": "Bandra",
+      "to": "BKC",
+      "stops": 11,
+      "headwayMin": 8,
+      "vehiclesActive": 9,
+      "avgDelayMin": 3.9,
+      "onTimePct": 81,
+      "loadPct": 69,
+      "ridersToday": 22000
+    },
+    {
+      "id": "B-A72",
+      "name": "A-72 AC",
+      "mode": "bus",
+      "from": "Andheri",
+      "to": "Seepz",
+      "stops": 14,
+      "headwayMin": 10,
+      "vehiclesActive": 10,
+      "avgDelayMin": 6.2,
+      "onTimePct": 70,
+      "loadPct": 81,
+      "ridersToday": 26000
+    },
+    {
+      "id": "B-83",
+      "name": "Route 83",
+      "mode": "bus",
+      "from": "Kurla",
+      "to": "Sion",
+      "stops": 16,
+      "headwayMin": 11,
+      "vehiclesActive": 8,
+      "avgDelayMin": 9.8,
+      "onTimePct": 58,
+      "loadPct": 99,
+      "ridersToday": 24000
+    }
+  ],
+  "hourlyLoad": [
+    {
+      "hour": "05",
+      "bus": 18,
+      "metro": 22,
+      "rail": 120
+    },
+    {
+      "hour": "06",
+      "bus": 36,
+      "metro": 48,
+      "rail": 260
+    },
+    {
+      "hour": "07",
+      "bus": 62,
+      "metro": 95,
+      "rail": 470
+    },
+    {
+      "hour": "08",
+      "bus": 88,
+      "metro": 142,
+      "rail": 690
+    },
+    {
+      "hour": "09",
+      "bus": 96,
+      "metro": 158,
+      "rail": 740
+    },
+    {
+      "hour": "10",
+      "bus": 74,
+      "metro": 121,
+      "rail": 560
+    },
+    {
+      "hour": "11",
+      "bus": 52,
+      "metro": 84,
+      "rail": 380
+    },
+    {
+      "hour": "12",
+      "bus": 47,
+      "metro": 72,
+      "rail": 330
+    },
+    {
+      "hour": "13",
+      "bus": 49,
+      "metro": 70,
+      "rail": 320
+    },
+    {
+      "hour": "14",
+      "bus": 45,
+      "metro": 66,
+      "rail": 310
+    },
+    {
+      "hour": "15",
+      "bus": 50,
+      "metro": 74,
+      "rail": 350
+    },
+    {
+      "hour": "16",
+      "bus": 61,
+      "metro": 92,
+      "rail": 430
+    },
+    {
+      "hour": "17",
+      "bus": 79,
+      "metro": 128,
+      "rail": 610
+    },
+    {
+      "hour": "18",
+      "bus": 94,
+      "metro": 161,
+      "rail": 760
+    },
+    {
+      "hour": "19",
+      "bus": 91,
+      "metro": 152,
+      "rail": 720
+    },
+    {
+      "hour": "20",
+      "bus": 70,
+      "metro": 110,
+      "rail": 520
+    },
+    {
+      "hour": "21",
+      "bus": 48,
+      "metro": 76,
+      "rail": 340
+    },
+    {
+      "hour": "22",
+      "bus": 30,
+      "metro": 44,
+      "rail": 210
+    },
+    {
+      "hour": "23",
+      "bus": 16,
+      "metro": 21,
+      "rail": 110
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "H1",
+      "name": "Andheri Subway",
+      "area": "Andheri",
+      "congestionIndex": 86,
+      "avgSpeedKmph": 9,
+      "cause": "Waterlogging-prone underpass",
+      "lat": 19.1197,
+      "lng": 72.8464
+    },
+    {
+      "id": "H2",
+      "name": "Sion Circle",
+      "area": "Sion",
+      "congestionIndex": 78,
+      "avgSpeedKmph": 12,
+      "cause": "Merge with Eastern Express Hwy",
+      "lat": 19.043,
+      "lng": 72.862
+    },
+    {
+      "id": "H3",
+      "name": "JVLR, Powai",
+      "area": "Powai",
+      "congestionIndex": 74,
+      "avgSpeedKmph": 14,
+      "cause": "Metro construction barricades",
+      "lat": 19.126,
+      "lng": 72.901
+    },
+    {
+      "id": "H4",
+      "name": "LBS Road, Kurla",
+      "area": "Kurla",
+      "congestionIndex": 71,
+      "avgSpeedKmph": 13,
+      "cause": "Narrow carriageway, hawkers",
+      "lat": 19.073,
+      "lng": 72.882
+    },
+    {
+      "id": "H5",
+      "name": "Dadar TT Circle",
+      "area": "Dadar",
+      "congestionIndex": 66,
+      "avgSpeedKmph": 16,
+      "cause": "Signal cycle overload",
+      "lat": 19.019,
+      "lng": 72.846
+    },
+    {
+      "id": "H6",
+      "name": "BKC Junction",
+      "area": "Bandra East",
+      "congestionIndex": 63,
+      "avgSpeedKmph": 17,
+      "cause": "Office peak dispersal",
+      "lat": 19.066,
+      "lng": 72.868
+    },
+    {
+      "id": "H7",
+      "name": "Ghatkopar Station Rd",
+      "area": "Ghatkopar",
+      "congestionIndex": 58,
+      "avgSpeedKmph": 18,
+      "cause": "Rail-metro interchange crowd",
+      "lat": 19.086,
+      "lng": 72.908
+    },
+    {
+      "id": "H8",
+      "name": "WEH, Goregaon",
+      "area": "Goregaon",
+      "congestionIndex": 52,
+      "avgSpeedKmph": 24,
+      "cause": "Lane closure for repairs",
+      "lat": 19.164,
+      "lng": 72.858
+    }
+  ],
+  "weeklyOnTime": [
+    {
+      "day": "Mon",
+      "bus": 64,
+      "metro": 93,
+      "rail": 76
+    },
+    {
+      "day": "Tue",
+      "bus": 66,
+      "metro": 94,
+      "rail": 78
+    },
+    {
+      "day": "Wed",
+      "bus": 63,
+      "metro": 92,
+      "rail": 75
+    },
+    {
+      "day": "Thu",
+      "bus": 67,
+      "metro": 95,
+      "rail": 79
+    },
+    {
+      "day": "Fri",
+      "bus": 60,
+      "metro": 91,
+      "rail": 72
+    },
+    {
+      "day": "Sat",
+      "bus": 72,
+      "metro": 96,
+      "rail": 84
+    },
+    {
+      "day": "Sun",
+      "bus": 78,
+      "metro": 97,
+      "rail": 88
+    }
+  ],
+  "incidents": [
+    {
+      "id": "I-3",
+      "time": "08:42",
+      "routeId": "CR-F",
+      "severity": "high",
+      "message": "Signal failure near Thane, services running 10-15 min late",
+      "source": "system"
+    },
+    {
+      "id": "I-2",
+      "time": "08:15",
+      "routeId": "B-202",
+      "severity": "medium",
+      "message": "Diversion at SV Road due to waterlogging",
+      "source": "system"
+    },
+    {
+      "id": "I-1",
+      "time": "07:50",
+      "routeId": "M3",
+      "severity": "low",
+      "message": "Platform screen door fault at BKC, minor holds",
+      "source": "system"
+    }
+  ],
+  "stations": [
+    {
+      "id": "S-AND",
+      "name": "Andheri",
+      "modes": [
+        "rail",
+        "metro"
+      ],
+      "lat": 19.1197,
+      "lng": 72.8468,
+      "footfall": 850000,
+      "peakCrowdPct": 138
+    },
+    {
+      "id": "S-DAD",
+      "name": "Dadar",
+      "modes": [
+        "rail"
+      ],
+      "lat": 19.0186,
+      "lng": 72.843,
+      "footfall": 780000,
+      "peakCrowdPct": 142
+    },
+    {
+      "id": "S-THA",
+      "name": "Thane",
+      "modes": [
+        "rail"
+      ],
+      "lat": 19.186,
+      "lng": 72.975,
+      "footfall": 700000,
+      "peakCrowdPct": 131
+    },
+    {
+      "id": "S-CST",
+      "name": "CSMT",
+      "modes": [
+        "rail"
+      ],
+      "lat": 18.94,
+      "lng": 72.835,
+      "footfall": 620000,
+      "peakCrowdPct": 118
+    },
+    {
+      "id": "S-GHA",
+      "name": "Ghatkopar",
+      "modes": [
+        "rail",
+        "metro"
+      ],
+      "lat": 19.0864,
+      "lng": 72.9081,
+      "footfall": 560000,
+      "peakCrowdPct": 135
+    },
+    {
+      "id": "S-KUR",
+      "name": "Kurla",
+      "modes": [
+        "rail"
+      ],
+      "lat": 19.065,
+      "lng": 72.879,
+      "footfall": 540000,
+      "peakCrowdPct": 127
+    },
+    {
+      "id": "S-BOR",
+      "name": "Borivali",
+      "modes": [
+        "rail"
+      ],
+      "lat": 19.229,
+      "lng": 72.857,
+      "footfall": 520000,
+      "peakCrowdPct": 122
+    },
+    {
+      "id": "S-CHG",
+      "name": "Churchgate",
+      "modes": [
+        "rail"
+      ],
+      "lat": 18.9353,
+      "lng": 72.827,
+      "footfall": 450000,
+      "peakCrowdPct": 109
+    },
+    {
+      "id": "S-BKC",
+      "name": "BKC",
+      "modes": [
+        "metro",
+        "bus"
+      ],
+      "lat": 19.065,
+      "lng": 72.865,
+      "footfall": 95000,
+      "peakCrowdPct": 74
+    },
+    {
+      "id": "S-IIT",
+      "name": "IIT Main Gate, Powai",
+      "modes": [
+        "bus"
+      ],
+      "lat": 19.124,
+      "lng": 72.915,
+      "footfall": 42000,
+      "peakCrowdPct": 96
+    }
+  ],
+  "dailyRidership": [
+    {
+      "day": "Mon",
+      "bus": 31.2,
+      "metro": 11.8,
+      "rail": 74.5
+    },
+    {
+      "day": "Tue",
+      "bus": 32.0,
+      "metro": 12.1,
+      "rail": 75.9
+    },
+    {
+      "day": "Wed",
+      "bus": 31.6,
+      "metro": 12.0,
+      "rail": 75.1
+    },
+    {
+      "day": "Thu",
+      "bus": 32.4,
+      "metro": 12.4,
+      "rail": 76.3
+    },
+    {
+      "day": "Fri",
+      "bus": 33.1,
+      "metro": 12.9,
+      "rail": 77.8
+    },
+    {
+      "day": "Sat",
+      "bus": 26.5,
+      "metro": 9.7,
+      "rail": 58.2
+    },
+    {
+      "day": "Sun",
+      "bus": 19.8,
+      "metro": 7.4,
+      "rail": 41.6
+    }
+  ],
+  "revenue": [
+    {
+      "mode": "rail",
+      "revenueLakh": 382,
+      "avgFare": 14
+    },
+    {
+      "mode": "bus",
+      "revenueLakh": 214,
+      "avgFare": 11
+    },
+    {
+      "mode": "metro",
+      "revenueLakh": 147,
+      "avgFare": 32
+    }
+  ]
+}

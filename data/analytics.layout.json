@@ -1,0 +1,158 @@
+{
+  "title": "Network Analytics",
+  "rows": [
+    {
+      "widgets": [
+        {
+          "type": "stat",
+          "col": 3,
+          "label": "Fare revenue today",
+          "source": "stats",
+          "field": "revenueLakh",
+          "format": "number",
+          "icon": "currency-rupee",
+          "tone": "green",
+          "hint": "₹ lakh"
+        },
+        {
+          "type": "stat",
+          "col": 3,
+          "label": "Active vehicles",
+          "source": "stats",
+          "field": "activeVehicles",
+          "format": "number",
+          "icon": "truck-front-fill",
+          "tone": "blue"
+        },
+        {
+          "type": "stat",
+          "col": 3,
+          "label": "Incidents today",
+          "source": "stats",
+          "field": "incidentsToday",
+          "icon": "megaphone-fill",
+          "tone": "red"
+        },
+        {
+          "type": "stat",
+          "col": 3,
+          "label": "Worst hotspot",
+          "source": "stats",
+          "field": "worstHotspot",
+          "icon": "geo-alt-fill",
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "title": "Reliability",
+      "widgets": [
+        {
+          "type": "gauge",
+          "col": 4,
+          "title": "Network on-time",
+          "source": "stats",
+          "field": "onTimePct",
+          "suffix": "%",
+          "label": "on time"
+        },
+        {
+          "type": "chart",
+          "col": 8,
+          "title": "Average delay by mode (min)",
+          "source": "modes",
+          "chart": "bar",
+          "x": "mode",
+          "series": [
+            "avgDelayMin"
+          ],
+          "height": 260
+        }
+      ]
+    },
+    {
+      "title": "Demand",
+      "widgets": [
+        {
+          "type": "chart",
+          "col": 12,
+          "title": "Hourly demand heatmap (thousand riders)",
+          "source": "hourlyLoad",
+          "chart": "heatmap",
+          "x": "hour",
+          "series": [
+            "bus",
+            "metro",
+            "rail"
+          ],
+          "height": 220
+        }
+      ]
+    },
+    {
+      "widgets": [
+        {
+          "type": "chart",
+          "col": 8,
+          "title": "Daily ridership this week (lakh)",
+          "source": "dailyRidership",
+          "chart": "line",
+          "x": "day",
+          "series": [
+            "rail",
+            "bus",
+            "metro"
+          ],
+          "height": 280
+        },
+        {
+          "type": "chart",
+          "col": 4,
+          "title": "Fare revenue by mode (₹ lakh)",
+          "source": "revenue",
+          "chart": "donut",
+          "label": "mode",
+          "value": "revenueLakh",
+          "height": 280
+        }
+      ]
+    },
+    {
+      "widgets": [
+        {
+          "type": "table",
+          "col": 7,
+          "title": "Busiest interchange stations",
+          "source": "stations?limit=6",
+          "columns": [
+            {
+              "key": "name",
+              "label": "Station"
+            },
+            {
+              "key": "footfall",
+              "label": "Daily footfall",
+              "render": "compact"
+            },
+            {
+              "key": "peakCrowdPct",
+              "label": "Peak crowding",
+              "render": "load"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "col": 5,
+          "title": "Slowest roads (km/h, lower is worse)",
+          "source": "hotspots?limit=5",
+          "label": "name",
+          "sub": "area",
+          "value": "avgSpeedKmph",
+          "max": 45,
+          "invert": true
+        }
+      ]
+    }
+  ]
+}

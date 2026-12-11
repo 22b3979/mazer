@@ -97,3 +97,52 @@ test('colClasses collapses to full width on phones for wide widgets', () => {
     assert.equal(colClasses(3), 'col-6 col-md-6 col-lg-3')
     assert.equal(colClasses(4), 'col-12 col-md-12 col-lg-4')
 })
+
+// ---- added with Analytics / Map / Incidents / Route detail ----
+import { addIncident } from '../src/assets/js/transit/core/incidents.js'
+import { backfillHistory, recordHistory } from '../src/assets/js/transit/core/simulate.js'
+
+test('addIncident validates every field and returns field-level errors', () => {
+    const s = fresh()
+    const { errors } = addIncident(s, { routeId: 'NOPE', severity: 'extreme', message: 'hi' })
+    assert.deepEqual(Object.keys(errors).sort(), ['message', 'routeId', 'severity'])
+    assert.equal(s.incidents.length, seed.incidents.length)
+})
+
+test('addIncident stores a valid report at the top, trimmed', () => {
+    const s = fresh()
+    const { incident } = addIncident(s, { routeId: 'B-340', severity: 'high', message: '  Bus stuck near Powai lake  ' }, new Date('2026-12-11T10:05:00'))
+    assert.equal(incident.message, 'Bus stuck near Powai lake')
+    assert.equal(incident.source, 'reported')
+    assert.equal(s.incidents[0].id, incident.id)
+    assert.equal(select(s, 'incidents', { routeId: 'B-340' })[0].id, incident.id)
+    assert.ok(select(s, 'incidents', { severity: 'low' }).every((i) => i.severity === 'low'))
+})
+
+test('history is a rolling window and backfill pre-populates it', () => {
+    const s = fresh()
+    backfillHistory(s, 20, 4000, seededRandom(1))
+    assert.equal(select(s, 'history', { id: 'M1' }).length, 20)
+    for (let i = 0; i < 40; i++) recordHistory(s)
+    assert.equal(s.history.M1.length, 30)
+    assert.equal(select(s, 'history', { id: 'ZZZ' }), undefined)
+})
+
+test('route, stations and revenue resources', () => {
+    const s = fresh()
+    assert.equal(select(s, 'route', { id: 'M3' }).status, 'minor')
+    assert.equal(select(s, 'route', { id: 'nope' }), undefined)
+    assert.equal(select(s, 'stations', { limit: '1' })[0].name, 'Andheri')
+    assert.ok(computeStats(s).revenueLakh > 0)
+})
+
+test('copilot knows stations and revenue', () => {
+    const s = fresh()
+    assert.equal(ask(s, 'which is the busiest station?').rows[0].name, 'Andheri')
+    assert.equal(ask(s, 'how much fare revenue today').intent, 'revenue')
+})
+
+test('analytics layout is valid too', () => {
+    const analytics = JSON.parse(readFileSync(new URL('../src/static/data/analytics.layout.json', import.meta.url), 'utf8'))
+    assert.deepEqual(validateSpec(analytics), [])
+})

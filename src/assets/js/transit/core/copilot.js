@@ -15,6 +15,8 @@ export const SUGGESTIONS = [
     'Compare bus vs metro vs rail',
     'What is the peak hour?',
     'Any incidents?',
+    'Busiest station?',
+    'How much fare revenue today?',
 ]
 
 const has = (q, ...words) => words.some((w) => q.includes(w))
@@ -110,6 +112,25 @@ export function ask(state, question) {
             text: rows.length
                 ? `${state.incidents.length} incidents logged today. Latest at ${rows[0].time}: ${rows[0].message}.`
                 : 'No incidents reported so far.',
+            rows,
+        }
+    }
+
+    if (has(q, 'station', 'interchange', 'footfall')) {
+        const rows = [...(state.stations || [])].sort((a, b) => b.footfall - a.footfall).slice(0, 3)
+        return {
+            intent: 'busiest_stations',
+            text: `Busiest station is ${rows[0].name} with ~${fmt(rows[0].footfall)} daily passengers; at peak it runs at ${rows[0].peakCrowdPct}% of design capacity. Then ${rows[1].name} and ${rows[2].name}.`,
+            rows,
+        }
+    }
+
+    if (has(q, 'revenue', 'fare', 'earning', 'money')) {
+        const rows = [...(state.revenue || [])].sort((a, b) => b.revenueLakh - a.revenueLakh)
+        const total = rows.reduce((s, r) => s + r.revenueLakh, 0)
+        return {
+            intent: 'revenue',
+            text: `Fare revenue today is about ₹${fmt(total)} lakh. ${rows[0].mode} brings the most (₹${rows[0].revenueLakh} lakh); metro has the highest average fare at ₹${rows.find((r) => r.mode === 'metro')?.avgFare}.`,
             rows,
         }
     }

@@ -3,17 +3,18 @@
 
 export const WIDGET_SCHEMAS = {
     stat: { required: ['label', 'source', 'field'], optional: ['format', 'icon', 'tone', 'hint'] },
-    chart: { required: ['title', 'source', 'chart'], optional: ['x', 'series', 'label', 'value', 'height'] },
+    chart: { required: ['title', 'source', 'chart'], optional: ['x', 'series', 'label', 'value', 'height', 'dualAxis'] },
     table: { required: ['title', 'source', 'columns'], optional: ['link'] },
-    list: { required: ['title', 'source', 'label', 'value'], optional: ['sub', 'max', 'format'] },
+    list: { required: ['title', 'source', 'label', 'value'], optional: ['sub', 'max', 'format', 'invert'] },
     feed: { required: ['title', 'source'], optional: [] },
     note: { required: ['title', 'body'], optional: ['tone'] },
+    gauge: { required: ['title', 'source', 'field'], optional: ['max', 'suffix', 'label', 'height'] },
 }
 
 /** localStorage key where the Playground saves a custom layout for the dashboard. */
 export const LAYOUT_KEY = 'transitpulse.layout'
 
-export const CHART_KINDS = ['area', 'line', 'bar', 'donut']
+export const CHART_KINDS = ['area', 'line', 'bar', 'donut', 'heatmap']
 
 /**
  * Validate a layout spec. Returns a list of human-readable errors (empty = valid).

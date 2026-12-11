@@ -44,7 +44,10 @@ export function tick(state, rand = Math.random, now = new Date()) {
         r.onTimePct = Math.round(clamp(100 - r.avgDelayMin * 4 + (rand() - 0.5) * 4, 30, 99))
         r.ridersToday += Math.round((r.loadPct / 100) * r.vehiclesActive * (5 + rand() * 10))
 
-        if (!incident && before !== 'severe' && delayStatus(r.avgDelayMin) === 'severe') {
+        // Only some threshold crossings become incidents, and never twice in a row for one route,
+        // otherwise a route hovering around 8 min floods the log.
+        const recentlyReported = state.incidents.slice(0, 4).some((i) => i.routeId === r.id)
+        if (!incident && before !== 'severe' && delayStatus(r.avgDelayMin) === 'severe' && !recentlyReported && rand() < 0.35) {
             incident = {
                 id: `I-${now.getTime()}`,
                 time: hhmm(now),
@@ -60,7 +63,35 @@ export function tick(state, rand = Math.random, now = new Date()) {
         h.avgSpeedKmph = Math.round(clamp(40 - h.congestionIndex * 0.36, 5, 45))
     }
 
-    if (incident) state.incidents = [incident, ...state.incidents].slice(0, 20)
+    if (incident) state.incidents = [incident, ...state.incidents].slice(0, 50)
+    recordHistory(state, now)
+    for (const st of state.stations || []) {
+        st.peakCrowdPct = Math.round(clamp(st.peakCrowdPct + (rand() - 0.5) * 6, 40, 160))
+    }
     state.updatedAt = now.toISOString()
-    return { changed: ['stats', 'routes', 'modes', 'hotspots', 'incidents'], incident }
+    return { changed: ['stats', 'routes', 'modes', 'hotspots', 'incidents', 'history', 'route', 'stations'], incident }
+}
+
+const HISTORY_LEN = 30
+const hhmmss = (d) => d.toTimeString().slice(0, 8)
+
+/** Append the current delay/load of every route to a rolling window (for trend charts). */
+export function recordHistory(state, now = new Date()) {
+    state.history ??= {}
+    for (const r of state.routes) {
+        const h = (state.history[r.id] ??= [])
+        h.push({ t: hhmmss(now), avgDelayMin: r.avgDelayMin, loadPct: r.loadPct })
+        if (h.length > HISTORY_LEN) h.shift()
+    }
+}
+
+/**
+ * Pre-fill the trend window at start-up so charts aren't empty for the first minute.
+ * Runs the real tick on a throwaway copy, one step per interval going back in time.
+ */
+export function backfillHistory(state, steps = 20, intervalMs = 4000, rand = Math.random) {
+    const scratch = structuredClone(state)
+    const start = Date.now() - steps * intervalMs
+    for (let i = 0; i < steps; i++) tick(scratch, rand, new Date(start + i * intervalMs))
+    state.history = scratch.history
 }

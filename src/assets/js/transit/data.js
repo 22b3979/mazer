@@ -4,7 +4,8 @@
 //             same select()/tick()/ask() in the browser. Pages never know the difference.
 
 import { createState, select, parseSource } from './core/transforms.js'
-import { tick } from './core/simulate.js'
+import { tick, backfillHistory } from './core/simulate.js'
+import { addIncident } from './core/incidents.js'
 import { ask } from './core/copilot.js'
 
 const listeners = new Set()
@@ -53,6 +54,7 @@ export function init() {
         } catch {
             mode = 'local'
             localState = createState(await fetchJSON('data/transit.json'))
+            backfillHistory(localState)
             startLocalSimulation()
             queueMicrotask(() => emit({ type: 'status', mode: 'local', connected: true }))
         }
@@ -89,6 +91,26 @@ export async function askCopilot(q) {
         })
     }
     return ask(localState, q)
+}
+
+/**
+ * Report an incident. Resolves to { incident } or { errors: { field: message } }.
+ * Same validation rules on the server and in local mode (core/incidents.js).
+ */
+export async function reportIncident(input) {
+    await init()
+    if (mode === 'server') {
+        const res = await fetch('api/incidents', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(input),
+        })
+        const body = await res.json()
+        return res.ok ? { incident: body } : { errors: body.errors || { form: 'Request failed' } }
+    }
+    const result = addIncident(localState, input)
+    if (result.incident) emit({ type: 'tick', changed: ['incidents', 'stats'], incident: result.incident, updatedAt: localState.updatedAt })
+    return result
 }
 
 /** Subscribe to { type: 'tick' | 'status' | 'hello', ... }. Returns an unsubscribe fn. */

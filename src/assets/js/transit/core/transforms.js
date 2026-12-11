@@ -32,6 +32,8 @@ export function computeStats(state) {
         onTimePct: round(weighted('onTimePct')),
         activeVehicles: routes.reduce((s, r) => s + r.vehiclesActive, 0),
         delayedRoutes: routes.filter((r) => delayStatus(r.avgDelayMin) === 'severe').length,
+        incidentsToday: state.incidents.length,
+        revenueLakh: (state.revenue || []).reduce((s, r) => s + r.revenueLakh, 0),
         totalRoutes: routes.length,
         worstHotspot: worst ? worst.name : null,
         updatedAt: state.updatedAt,
@@ -111,8 +113,24 @@ export function select(state, source, params = {}) {
             return state.weeklyOnTime
         case 'hotspots':
             return [...state.hotspots].sort((a, b) => b.congestionIndex - a.congestionIndex).slice(0, limit)
-        case 'incidents':
-            return state.incidents.slice(0, limit)
+        case 'incidents': {
+            const rows = state.incidents.filter((i) =>
+                (!params.severity || params.severity === 'all' || i.severity === params.severity) &&
+                (!params.routeId || i.routeId === params.routeId))
+            return rows.slice(0, limit)
+        }
+        case 'stations':
+            return [...(state.stations || [])].sort((a, b) => b.footfall - a.footfall).slice(0, limit)
+        case 'dailyRidership':
+            return state.dailyRidership || []
+        case 'revenue':
+            return state.revenue || []
+        case 'route': {
+            const r = state.routes.find((x) => x.id === params.id)
+            return r ? { ...r, status: delayStatus(r.avgDelayMin) } : undefined
+        }
+        case 'history':
+            return state.history?.[params.id] ? [...state.history[params.id]] : undefined
         default:
             return undefined
     }

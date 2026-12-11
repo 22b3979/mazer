@@ -1,5 +1,7 @@
 # TransitPulse: a JSON-driven city transit monitor built on Mazer
 
+**Live demo:** https://22b3979.github.io/mazer/ (static hosting, so it runs in in-browser simulation mode; run `npm start` locally for the Express + WebSocket backend)
+
 A customised fork of [Mazer](https://github.com/zuramai/mazer) (Bootstrap 5, MIT) that monitors bus, metro and rail across a city: ridership, delays, congestion hotspots, live incidents, and a Copilot that answers questions like *"which route is most delayed right now?"*
 
 The Operations dashboard is **described in JSON** (`src/static/data/dashboard.layout.json`) and rendered to DOM by a small widget engine. You can edit that JSON live in a Monaco-powered Layout Playground.

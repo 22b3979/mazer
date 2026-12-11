@@ -53,9 +53,12 @@ export function validateSpec(spec, schemas = WIDGET_SCHEMAS) {
     return errors
 }
 
-/** Bootstrap column classes from a 1-12 desktop width, collapsing sensibly on smaller screens. */
+/**
+ * Bootstrap column classes from a 1-12 desktop width. Small widgets (KPI cards) go two-up
+ * on phones/tablets; anything wider stacks full-width until the lg breakpoint, so a 8+4
+ * row never leaves a half-empty line on a tablet.
+ */
 export function colClasses(col = 12) {
-    const base = col <= 3 ? 6 : 12
-    const md = col <= 4 ? 6 : 12
-    return `col-${base} col-md-${md} col-xl-${col}`
+    const small = col <= 3 ? 6 : 12
+    return `col-${small} col-md-${small} col-lg-${col}`
 }

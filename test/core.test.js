@@ -94,6 +94,6 @@ test('shipped layout spec is valid; bad specs give precise errors', () => {
 })
 
 test('colClasses collapses to full width on phones for wide widgets', () => {
-    assert.equal(colClasses(3), 'col-6 col-md-6 col-xl-3')
-    assert.equal(colClasses(8), 'col-12 col-md-12 col-xl-8')
+    assert.equal(colClasses(3), 'col-6 col-md-6 col-lg-3')
+    assert.equal(colClasses(4), 'col-12 col-md-12 col-lg-4')
 })

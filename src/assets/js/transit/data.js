@@ -61,10 +61,18 @@ export function init() {
     return ready
 }
 
+// Widgets that share a source (e.g. four stat cards on "stats") share one in-flight request.
+const inflight = new Map()
+
 /** Read a resource: get('routes?sort=avgDelayMin&order=desc&limit=5'). */
 export async function get(src) {
     await init()
-    if (mode === 'server') return fetchJSON(`api/${src}`)
+    if (mode === 'server') {
+        if (!inflight.has(src)) {
+            inflight.set(src, fetchJSON(`api/${src}`).finally(() => inflight.delete(src)))
+        }
+        return structuredClone(await inflight.get(src))
+    }
     const { source, params } = parseSource(src)
     const data = select(localState, source, params)
     if (data === undefined) throw new Error(`Unknown resource "${source}"`)

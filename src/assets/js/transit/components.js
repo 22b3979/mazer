@@ -69,22 +69,20 @@ function chart(w, data) {
         theme: { mode: document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light' },
         colors: ['#0e7490', '#f59e0b', '#6366f1', '#ef4444', '#10b981'],
         series: b.series,
-        labels: b.labels,
-        xaxis: isDonut ? undefined : { categories: b.categories },
+        // Apex crashes on bar charts if `labels` is present but undefined, so only set what applies.
+        ...(isDonut ? { labels: b.labels } : { xaxis: { categories: b.categories } }),
         dataLabels: { enabled: isDonut },
         stroke: { curve: 'smooth', width: w.chart === 'bar' ? 0 : 2 },
         fill: w.chart === 'area' ? { type: 'gradient', gradient: { opacityFrom: 0.45, opacityTo: 0.05 } } : {},
         legend: { position: isDonut ? 'bottom' : 'top' },
         plotOptions: { bar: { borderRadius: 4, columnWidth: '55%' } },
     })
-    // Render once the card is in the DOM so Apex can measure its width.
-    requestAnimationFrame(() => instance.render())
+    // Render once the card is in the DOM so Apex can measure its width. Live updates wait
+    // for this promise: a tick arriving before the first paint would otherwise crash Apex.
+    const rendered = new Promise((resolve) => requestAnimationFrame(() => instance.render().then(resolve)))
     return {
         el,
-        update: (d) => {
-            const n = build(d)
-            instance.updateSeries(n.series)
-        },
+        update: (d) => rendered.then(() => instance.updateSeries(build(d).series)),
         destroy: () => instance.destroy(),
     }
 }

@@ -101,6 +101,9 @@ th.tp-sorted[data-order='desc']::after { content: '\2193'; opacity: 1; color: $t
 .tp-textarea { height: 100%; border: 0; font-size: .8rem; resize: none; }
 
 @media (max-width: 575.98px) {
+    .tp-card .stats-icon { width: 2.4rem; height: 2.4rem; i { font-size: 1.25rem; } }
+    .tp-card .card-body.px-4 { padding-left: 1rem !important; padding-right: 1rem !important; }
+    .tp-stat-value { font-size: 1.1rem; }
     .tp-editor { height: 20rem; }
     .tp-chat #chat-log { height: 20rem; }
     .tp-bubble { max-width: 95%; }

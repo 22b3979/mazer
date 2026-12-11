@@ -31,7 +31,9 @@ function syncControls() {
 
 async function load() {
     const params = new URLSearchParams(Object.entries(state).filter(([, v]) => v !== '' && v !== 'all'))
-    history.replaceState(null, '', `?${params}`)
+    const shareable = new URLSearchParams(params)
+    shareable.delete('pageSize')
+    history.replaceState(null, '', `?${shareable}`)
     const res = await get(`routes?${params}`)
     state.page = res.page
 

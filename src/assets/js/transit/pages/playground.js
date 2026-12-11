@@ -112,11 +112,22 @@ async function main() {
     Object.keys(SNIPPETS).forEach((k) => select.append(h('option', { value: k }, k)))
     select.addEventListener('change', () => { if (select.value) insertSnippet(select.value); select.value = '' })
 
-    document.getElementById('btn-save').addEventListener('click', (e) => {
+    const saveBtn = document.getElementById('btn-save')
+    const saveLabel = [...saveBtn.childNodes].map((n) => n.cloneNode(true))
+    saveBtn.addEventListener('click', () => {
         const spec = apply()
         if (!spec) return
-        localStorage.setItem(LAYOUT_KEY, JSON.stringify(spec, null, 2))
-        e.currentTarget.replaceChildren(h('i', { class: 'bi bi-check2-all' }), ' Saved, open Operations')
+        // Saving the untouched default just clears the override, so Operations doesn't say "custom".
+        const isDefault = JSON.stringify(spec) === JSON.stringify(defaultSpec)
+        if (isDefault) localStorage.removeItem(LAYOUT_KEY)
+        else localStorage.setItem(LAYOUT_KEY, JSON.stringify(spec, null, 2))
+
+        saveBtn.replaceChildren(h('i', { class: 'bi bi-check2-all' }), ' Saved')
+        setTimeout(() => saveBtn.replaceChildren(...saveLabel.map((n) => n.cloneNode(true))), 2000)
+        problems.replaceChildren(h('div', { class: 'alert alert-light-success small mb-0' },
+            h('i', { class: 'bi bi-check-circle' }),
+            isDefault ? ' Default layout restored on the dashboard. ' : ' Your layout is now used on the dashboard. ',
+            h('a', { href: 'index.html', class: 'alert-link' }, 'Open Operations →')))
     })
     document.getElementById('btn-reset').addEventListener('click', () => {
         localStorage.removeItem(LAYOUT_KEY)

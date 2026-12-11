@@ -28,7 +28,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #0e7490
     ),
     secondary: (
         text-color: #383d41,
@@ -128,7 +128,8 @@ $grays: (
 ) !default;
 // fusv-enable
 
-$blue:    #435ebe !default;
+// TransitPulse brand: deep transit teal instead of Mazer indigo. Every primary shade derives from this one token.
+$blue:    #0e7490 !default;
 $indigo:  #6610f2 !default;
 $purple:  #6f42c1 !default;
 $pink:    #d63384 !default;

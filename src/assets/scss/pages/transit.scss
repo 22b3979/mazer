@@ -1,0 +1,107 @@
+// TransitPulse page styles. Uses Bootstrap CSS variables (--bs-*) so light and dark
+// themes both work without duplicating rules.
+
+$tp-teal: #0e7490;
+$tp-amber: #f59e0b;
+
+// Brand mark in the sidebar (replaces the Mazer logo image)
+.tp-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--bs-body-color);
+    text-decoration: none;
+    i { color: $tp-teal; font-size: 1.6rem; }
+    b { color: $tp-amber; }
+}
+
+.tp-card { height: calc(100% - 2.2rem); }
+.tp-card .stats-icon { flex-shrink: 0; float: none; }
+.tp-stat-value { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.tp-row-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--bs-secondary-color); margin: .5rem 0 .75rem; }
+.tp-chart { min-height: 260px; }
+
+// Live status pill in the header
+.tp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .3rem .75rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    .tp-pulse { width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; animation: tp-pulse 1.6s infinite; }
+}
+.tp-status-ok { color: #16a34a; }
+.tp-status-local { color: $tp-teal; }
+.tp-status-warn { color: $tp-amber; }
+
+@keyframes tp-pulse {
+    0% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+    70% { box-shadow: 0 0 0 .45rem transparent; opacity: .7; }
+    100% { box-shadow: 0 0 0 0 transparent; opacity: 1; }
+}
+
+.tp-live-pill {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700;
+    color: #dc2626; display: inline-flex; align-items: center; gap: .3rem;
+    &::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; animation: tp-pulse 1.6s infinite; }
+}
+
+// Mode chips in tables
+.tp-mode { display: inline-flex; align-items: center; gap: .2rem; text-transform: capitalize; font-weight: 600; white-space: nowrap; }
+.tp-mode-bus { color: #dc2626; }
+.tp-mode-metro { color: $tp-teal; }
+.tp-mode-rail { color: #7c3aed; }
+
+// Hotspot list + incident feed
+.tp-list-item + .tp-list-item, .tp-feed-item + .tp-feed-item { border-top: 1px dashed var(--bs-border-color); }
+.tp-list-item { padding: .7rem 0; }
+.tp-feed-item { display: flex; gap: .65rem; padding: .65rem 0; font-size: .9rem; }
+.tp-dot { flex-shrink: 0; width: .6rem; height: .6rem; border-radius: 50%; margin-top: .4rem; }
+
+// Sortable table headers
+th[data-sort] { cursor: pointer; user-select: none; white-space: nowrap; }
+th[data-sort]::after { content: '\2195'; opacity: .3; margin-left: .3rem; }
+th.tp-sorted[data-order='asc']::after { content: '\2191'; opacity: 1; color: $tp-teal; }
+th.tp-sorted[data-order='desc']::after { content: '\2193'; opacity: 1; color: $tp-teal; }
+
+// Incident toasts
+.tp-toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 1080; display: flex; flex-direction: column; gap: .5rem; max-width: 22rem; }
+.tp-toast {
+    background: var(--bs-body-bg); color: var(--bs-body-color);
+    border-left: 4px solid $tp-amber; border-radius: .5rem; padding: .75rem 1rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .15); font-size: .875rem;
+    animation: tp-slide .25s ease-out;
+    strong { text-transform: capitalize; }
+}
+.tp-toast-high { border-left-color: #dc2626; }
+@keyframes tp-slide { from { transform: translateY(1rem); opacity: 0; } }
+
+// Copilot chat
+.tp-chat #chat-log { height: 26rem; overflow-y: auto; display: flex; flex-direction: column; gap: .75rem; }
+.tp-msg { display: flex; }
+.tp-msg-user { justify-content: flex-end; }
+.tp-bubble { max-width: 85%; padding: .75rem 1rem; border-radius: 1rem; background: var(--bs-tertiary-bg); }
+.tp-msg-user .tp-bubble { background: $tp-teal; color: #fff; border-bottom-right-radius: .25rem; }
+.tp-msg-bot .tp-bubble { border-bottom-left-radius: .25rem; }
+.tp-meta { margin-top: .4rem; font-size: .72rem; color: var(--bs-secondary-color); font-family: var(--bs-font-monospace); }
+.tp-mini { font-size: .8rem; }
+.tp-typing span { display: inline-block; width: .4rem; height: .4rem; margin: 0 .1rem; border-radius: 50%; background: var(--bs-secondary-color); animation: tp-bounce 1s infinite; }
+.tp-typing span:nth-child(2) { animation-delay: .15s; }
+.tp-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes tp-bounce { 50% { transform: translateY(-.3rem); } }
+
+// Playground editor
+.tp-editor { height: 30rem; border: 1px solid var(--bs-border-color); border-radius: .5rem; overflow: hidden; }
+.tp-textarea { height: 100%; border: 0; font-size: .8rem; resize: none; }
+
+@media (max-width: 575.98px) {
+    .tp-editor { height: 20rem; }
+    .tp-chat #chat-log { height: 20rem; }
+    .tp-bubble { max-width: 95%; }
+}

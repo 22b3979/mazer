@@ -30,7 +30,7 @@ const getVariables = (mode) => {
     Object.keys(files).forEach((filename) => {
         if (filename.includes('layouts')) filename = `layouts/${filename}`
         variables[filename + '.html'] = {
-            web_title: "Mazer Admin Dashboard",
+            web_title: "TransitPulse",
             sidebarItems,
             horizontalMenuItems,
             isDev: mode === 'development'
@@ -140,6 +140,13 @@ export default defineConfig((env) => ({
             }
         })
     ],
+    // Dev only: forward API + WebSocket calls to the Express server (npm run api)
+    server: {
+        proxy: {
+            '/api': 'http://localhost:3001',
+            '/ws': { target: 'ws://localhost:3001', ws: true },
+        },
+    },
     resolve: {
         alias: {
             '@': normalizePath(resolve(__dirname, 'src')),

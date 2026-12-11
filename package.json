@@ -4,6 +4,9 @@
   "description": "Free and Open-source Bootstrap 5 Admin Dashboard Template and Landing Page",
   "scripts": {
     "dev": "vite",
+    "api": "node server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test test/core.test.js",
     "build": "vite build && npm run prettify",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
@@ -44,6 +47,7 @@
     "datatables.net-bs5": "^1.13.1",
     "dayjs": "^1.11.10",
     "dragula": "^3.7.3",
+    "express": "^4.22.3",
     "feather-icons": "^4.29.0",
     "filepond": "^4.30.4",
     "filepond-plugin-file-validate-size": "^2.2.8",
@@ -65,7 +69,8 @@
     "summernote": "0.8.20",
     "sweetalert2": "^11.7.12",
     "tinymce": "^6.7.1",
-    "toastify-js": "^1.12.0"
+    "toastify-js": "^1.12.0",
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@sweetalert2/theme-dark": "^5.0.15",
